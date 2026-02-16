@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 🌤️ Custom Weather Theme Enhancements */
+@layer utilities {
+  /* Gradient Background for Weather Cards */
+  .bg-gradient-skywatch {
+    background-image: linear-gradient(to bottom right, #38bdf8, #6366f1);
+  }
+
+  /* Glassmorphism Shadow Effect */
+  .shadow-glass {
+    box-shadow: 0 8px 32px rgba(30, 58, 138, 0.1),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+  }
+
+  /* Animated Glow for Weather Icons */
+  .glow {
+    filter: drop-shadow(0 0 15px rgba(56, 189, 248, 0.4));
+  }
+
+  /* Smooth fade-in animation */
+  .fade-in {
+    animation: fadeIn 0.6s ease-in-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Subtle hover float interaction */
+  .hover-float {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .hover-float:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(56, 189, 248, 0.2);
+  }
+}
+
+/* 🌙 Dark Mode Tweaks */
+@layer base {
+  body {
+    @apply antialiased transition-colors duration-500 ease-in-out;
+  }
+
+  h1, h2, h3 {
+    @apply tracking-tight;
+  }
+}

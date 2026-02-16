@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SkyWatch – Real-Time Weather Viewer</title>
+    <meta name="description" content="Beautiful, real-time weather app using OpenWeatherMap API." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="./dist/styles.css" rel="stylesheet" />
+    <style>
+      body {
+        font-family: 'Inter', sans-serif;
+        background: linear-gradient(135deg, #e0f7ff, #ede9fe, #fdf2f8);
+        background-size: 300% 300%;
+        animation: gradientFlow 15s ease infinite;
+      }
+      @keyframes gradientFlow {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+      }
+      .shadow-glass {
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+      }
+      .bg-glass {
+        background: rgba(255, 255, 255, 0.65);
+        backdrop-filter: blur(15px);
+      }
+    </style>
+  </head>
+  <body class="min-h-screen flex items-center justify-center px-4 text-slate-800 dark:text-slate-100">
+
+    <main class="relative z-10 w-full max-w-3xl mx-auto p-6 sm:p-10 bg-glass rounded-3xl border border-white/40 shadow-glass">
+      <header class="text-center mb-10">
+        <h1 class="text-4xl sm:text-6xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-sky-500 to-indigo-600">
+          SkyWatch
+        </h1>
+        <p class="mt-2 text-base sm:text-lg text-slate-600 dark:text-slate-300">Real-Time Weather Viewer</p>
+        <!-- Dark Mode Toggle -->
+        <div class="mt-4 flex justify-center">
+          <button
+            id="themeToggle"
+            class="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/80 dark:bg-white/10 border border-white/30 dark:border-white/10 text-slate-700 dark:text-slate-200 hover:bg-white/90 dark:hover:bg-white/15 transition-all shadow-sm"
+          >
+            <svg id="themeIcon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" class="w-5 h-5">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M12 3v1.5m6.364.136l-1.06 1.06M21 12h-1.5M18.364 18.364l-1.06-1.06M12 21v-1.5M6.636 18.364l1.06-1.06M3 12h1.5M6.636 5.636l1.06 1.06M12 8a4 4 0 100 8 4 4 0 000-8z" />
+            </svg>
+            <span id="themeText" class="text-sm font-medium">Light Mode</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="mb-8">
+        <div class="flex flex-col sm:flex-row items-stretch gap-3 sm:gap-4">
+          <div class="relative flex-1 hover-float rounded-2xl">
+            <input id="cityInput" type="text" placeholder="Search city e.g. Lagos, New York" class="w-full h-12 sm:h-14 px-4 sm:px-5 pr-12 rounded-2xl bg-white/80 dark:bg-white/10 border border-white/40 dark:border-white/10 focus:outline-none focus:ring-4 focus:ring-sky-300/50 dark:focus:ring-sky-500/30 placeholder-slate-400" />
+            <div class="absolute inset-y-0 right-0 flex items-center pr-4 text-slate-400">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.2-5.2M10.5 17a6.5 6.5 0 110-13 6.5 6.5 0 010 13z" />
+              </svg>
+            </div>
+          </div>
+          <button id="searchBtn" class="h-12 sm:h-14 px-6 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-semibold shadow-lg hover:shadow-sky-500/40 active:scale-95 transition-all duration-300 hover-float">
+            Search
+          </button>
+        </div>
+        <div class="mt-4 flex flex-wrap gap-2 text-sm justify-center sm:justify-start">
+          <button class="quick-city px-4 py-1.5 rounded-full bg-white/70 dark:bg-white/10 border border-white/40 dark:border-white/10 hover:bg-gradient-to-r hover:from-sky-400/30 hover:to-indigo-400/30 hover:text-indigo-900 dark:hover:text-white transition-all duration-300" data-city="Lagos">Lagos</button>
+          <button class="quick-city px-4 py-1.5 rounded-full bg-white/70 dark:bg-white/10 border border-white/40 dark:border-white/10 hover:bg-gradient-to-r hover:from-sky-400/30 hover:to-indigo-400/30 hover:text-indigo-900 dark:hover:text-white transition-all duration-300" data-city="New York">New York</button>
+          <button class="quick-city px-4 py-1.5 rounded-full bg-white/70 dark:bg-white/10 border border-white/40 dark:border-white/10 hover:bg-gradient-to-r hover:from-sky-400/30 hover:to-indigo-400/30 hover:text-indigo-900 dark:hover:text-white transition-all duration-300" data-city="London">London</button>
+          <button class="quick-city px-4 py-1.5 rounded-full bg-white/70 dark:bg-white/10 border border-white/40 dark:border-white/10 hover:bg-gradient-to-r hover:from-sky-400/30 hover:to-indigo-400/30 hover:text-indigo-900 dark:hover:text-white transition-all duration-300" data-city="Tokyo">Tokyo</button>
+        </div>
+      </section>
+
+      <section id="message" class="hidden"></section>
+
+      <section id="weatherContainer" class="text-center">
+        <div id="placeholder" class="rounded-3xl p-8 bg-white/70 dark:bg-white/5 backdrop-blur border border-white/40 shadow-glass hover-float fade-in">
+          <div class="mx-auto w-16 h-16 rounded-2xl bg-gradient-to-r from-sky-400 to-indigo-500 animate-pulse"></div>
+          <p class="mt-5 text-slate-600 dark:text-slate-300 text-base">Search for a city to see real-time weather details.</p>
+        </div>
+      </section>
+
+      <footer class="mt-12 text-center text-sm text-slate-600 dark:text-slate-400">
+        Data by
+        <a href="https://openweathermap.org/" target="_blank" rel="noreferrer" class="underline decoration-dotted hover:text-slate-800 dark:hover:text-slate-200">
+          OpenWeatherMap
+        </a>
+      </footer>
+    </main>
+
+    <!-- API Key Modal -->
+    <div id="apiKeyModal" class="fixed inset-0 z-50 hidden">
+      <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm"></div>
+      <div class="relative max-w-md mx-auto mt-28 p-6 sm:p-7 rounded-3xl bg-white dark:bg-slate-900 border border-white/40 dark:border-white/10 shadow-2xl">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-bold">OpenWeatherMap API Key</h2>
+            <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Paste your API key. It will be saved only in this browser.</p>
+          </div>
+          <button id="closeApiModal" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-white/10">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" /></svg>
+          </button>
+        </div>
+        <div class="mt-4">
+          <input id="apiKeyInput" type="password" placeholder="Your API Key" class="w-full h-12 px-4 rounded-xl bg-white/80 dark:bg-white/10 backdrop-blur border border-white/40 dark:border-white/10 focus:outline-none focus:ring-4 focus:ring-sky-300/50 dark:focus:ring-sky-500/30" />
+          <p id="apiKeyHint" class="mt-2 text-xs text-slate-500">Get one at <a class="underline decoration-dotted" href="https://home.openweathermap.org/api_keys" target="_blank" rel="noreferrer">OpenWeatherMap</a></p>
+        </div>
+        <div class="mt-5 flex justify-end gap-2">
+          <button id="clearApiKey" class="px-4 h-10 rounded-xl border border-slate-300/60 dark:border-white/10 hover:bg-slate-50 dark:hover:bg-white/10">Clear</button>
+          <button id="saveApiKey" class="px-4 h-10 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-semibold hover:shadow-lg hover:shadow-sky-500/30">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="./script.js" defer></script>
+  </body>
+</html>
+
